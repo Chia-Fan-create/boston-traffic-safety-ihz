@@ -1,0 +1,114 @@
+======================================================================
+MassDOT Crash Data Preprocessing Pipeline
+Execution time: 2026-04-03 10:53:07
+======================================================================
+
+[STEP 1] Merging CSV files from 2011-2025...
+  [OK] 2011: 120,632 crashes loaded (from 2011_Crashes.csv)
+  [OK] 2012: 122,646 crashes loaded (from 2012_Crashes.csv)
+  [OK] 2013: 125,285 crashes loaded (from 2013_Crashes.csv)
+  [OK] 2014: 130,233 crashes loaded (from 2014_Crashes.csv)
+  [OK] 2015: 139,050 crashes loaded (from 2015_Crashes.csv)
+  [OK] 2016: 143,474 crashes loaded (from 2016_Crashes.csv)
+  [OK] 2017: 145,068 crashes loaded (from 2017_Crashes.csv)
+  [OK] 2018: 142,272 crashes loaded (from 2018_Crashes.csv)
+  [OK] 2019: 140,939 crashes loaded (from 2019_Crashes.csv)
+  [OK] 2020: 100,516 crashes loaded (from 2020_Crashes.csv)
+  [OK] 2021: 125,212 crashes loaded (from Crash.csv)
+  [OK] 2022: 134,472 crashes loaded (from 2022_Crashes.csv)
+  [OK] 2023: 136,041 crashes loaded (from 2023_Crashes.csv)
+  [OK] 2024: 135,268 crashes loaded (from Crash.csv)
+  [OK] 2025: 127,414 crashes loaded (from Crash.csv)
+
+  Total records after merge: 1,968,522
+
+[STEP 2] Filtering crash records for Boston...
+  Statewide total: 1,968,522
+  Boston records:  69,274
+  Boston share:    3.5%
+
+[STEP 3] Cleaning and validating coordinates...
+  Invalid/missing/out-of-range coordinates: 3,982 (5.7%)
+  Records with valid coordinates: 65,292
+
+[STEP 4] Parsing datetime fields...
+  Recovered 7,558 rows using CRASH_DATE_TEXT fallback
+  Recovered 4,803 rows using YEAR column fallback
+  Datetime parsed successfully: 64,471
+  Datetime still missing:       4,803
+  Year available (incl. fallback): 69,274
+
+  Crash count by year:
+    2011: 3,745
+    2012: 3,976
+    2013: 3,978
+    2014: 4,054
+    2015: 4,234
+    2016: 4,346
+    2017: 5,304
+    2018: 4,798
+    2019: 4,423
+    2020: 3,135
+    2021: 4,160
+    2022: 5,760
+    2023: 5,983
+    2024: 5,702
+    2025: 5,676
+
+[STEP 5] Standardizing crash severity categories...
+  Severity distribution:
+    Property damage only: 42,602 (61.5%)
+    Non-fatal injury: 19,644 (28.4%)
+    Unknown: 6,712 (9.7%)
+    Fatal: 316 (0.5%)
+
+[STEP 6] Assigning neighborhoods based on coordinates...
+  Assigning neighborhoods (this may take a few minutes)...
+  Neighborhood distribution:
+    Other Boston: 18,991
+    Dorchester: 11,464
+    Unknown: 3,979
+    Roxbury: 3,404
+    South End: 3,204
+    Downtown/Financial District: 3,086
+    Jamaica Plain: 2,767
+    Brighton: 2,733
+    East Boston: 2,472
+    North End: 2,082
+    Fenway: 1,994
+    Charlestown: 1,964
+    Back Bay: 1,486
+    South Boston: 1,485
+    Beacon Hill: 1,408
+    Chinatown: 1,352
+    Seaport: 1,020
+    Hyde Park: 857
+    West Roxbury: 838
+    Allston: 831
+    Roslindale: 739
+    Mattapan: 709
+    Longwood: 409
+
+[STEP 7] Saving cleaned dataset...
+  [OK] Full dataset saved: output/boston_crashes_2011_2025.csv (69,274 rows)
+
+[STEP 8] Generating summary statistics...
+  [OK] Neighborhood summary saved: output/boston_crashes_by_neighborhood.csv (330 rows)
+  [OK] Yearly summary saved: output/boston_crashes_by_year.csv
+
+  Yearly trend:
+    2011: 3,634 crashes, 18 fatal, 1292 injury
+    2012: 3,769 crashes, 24 fatal, 1191 injury
+    2013: 3,898 crashes, 19 fatal, 1233 injury
+    2014: 3,956 crashes, 20 fatal, 1219 injury
+    2015: 4,121 crashes, 26 fatal, 1160 injury
+    2016: 4,189 crashes, 27 fatal, 1204 injury
+    2017: 4,881 crashes, 24 fatal, 1470 injury
+    2018: 4,645 crashes, 15 fatal, 1280 injury
+    2019: 4,209 crashes, 19 fatal, 488 injury
+    2020: 3,045 crashes, 18 fatal, 189 injury
+    2021: 3,963 crashes, 30 fatal, 1009 injury
+    2022: 5,583 crashes, 22 fatal, 1076 injury
+    2023: 5,516 crashes, 18 fatal, 1636 injury
+    2024: 4,823 crashes, 25 fatal, 1494 injury
+    2025: 5,060 crashes, 8 fatal, 1640 injury

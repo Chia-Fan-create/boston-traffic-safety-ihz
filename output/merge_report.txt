@@ -1,0 +1,131 @@
+======================================================================
+311 x Crash Merge & Invisible Hazard Zone Classification
+Execution time: 2026-04-08 23:45:23
+======================================================================
+
+[STEP 1] Aggregating 311 data by neighborhood and year...
+  (Reading 3M+ rows in chunks, this may take a few minutes...)
+  Processed 500,000 rows...
+  Processed 1,000,000 rows...
+  Processed 1,500,000 rows...
+  Processed 2,000,000 rows...
+  Processed 2,500,000 rows...
+  Processed 3,000,000 rows...
+  Total 311 rows processed: 3,284,507
+  Unique neighborhoods in 311 data: 26
+  Year range: 2011 - 2025
+
+  311 neighborhood names:
+    -  
+    - 06
+    - Allston
+    - Allston / Brighton
+    - Back Bay
+    - Beacon Hill
+    - Boston
+    - Brighton
+    - Charlestown
+    - Chestnut Hill
+    - Dorchester
+    - Downtown / Financial District
+    - E18
+    - East Boston
+    - Fenway / Kenmore / Audubon Circle / Longwood
+    - Greater Mattapan
+    - Hyde Park
+    - Jamaica Plain
+    - Mattapan
+    - Mission Hill
+    - Roslindale
+    - Roxbury
+    - South Boston
+    - South Boston / South Boston Waterfront
+    - South End
+    - West Roxbury
+
+[STEP 2] Loading crash neighborhood summary...
+  Crash summary rows: 330
+  Columns: ['neighborhood_assigned', 'crash_year', 'total_crashes', 'fatal_crashes', 'injury_crashes', 'total_fatalities', 'total_injuries', 'avg_severity_score']
+
+  Crash neighborhood names:
+    - Allston
+    - Back Bay
+    - Beacon Hill
+    - Brighton
+    - Charlestown
+    - Chinatown
+    - Dorchester
+    - Downtown/Financial District
+    - East Boston
+    - Fenway
+    - Hyde Park
+    - Jamaica Plain
+    - Longwood
+    - Mattapan
+    - North End
+    - Other Boston
+    - Roslindale
+    - Roxbury
+    - Seaport
+    - South Boston
+    - South End
+    - West Roxbury
+
+[STEP 3] Harmonizing neighborhood names...
+  Split 'Allston / Brighton' (15 rows) evenly into Allston and Brighton
+  311 rows successfully mapped: 360 / 362 (99.4%)
+  Unmapped 311 neighborhoods (2):
+    - '06' (1 rows)
+    - 'E18' (1 rows)
+
+[STEP 4] Merging 311 and crash data...
+  Crash data after consolidation: 300 rows, 20 neighborhoods
+  Merge results:
+    Both (matched):    255
+    311 only:          0
+    Crash only:        45
+
+  Matched dataset: 255 neighborhood-year combinations
+
+[STEP 5] Computing per-capita rates...
+  Crash rate per 10k (median): 45.8
+  311 complaint rate per 10k (median): 3436.4
+  Transport complaint rate per 10k (median): 1779.0
+
+[STEP 6] Classifying Invisible Hazard Zones...
+  Threshold method: median
+  Crash rate threshold: 45.8 per 10k
+  Transport complaint rate threshold: 1779.0 per 10k
+
+  Overall classification distribution:
+    Quiet & Safe: 84 (32.9%)
+    Visible Danger: 84 (32.9%)
+    Vocal & Safe: 35 (13.7%)
+    Invisible Hazard Zone: 35 (13.7%)
+    Insufficient data: 17 (6.7%)
+
+[STEP 7] Generating neighborhood-level summary...
+
+  Neighborhoods ranked by % of years classified as Invisible Hazard Zone:
+    Fenway                         | Invisible:  80.0% | Crash rate:   60.7 | Complaint rate: 1049.9 | Most common: Invisible Hazard Zone
+    Brighton                       | Invisible:  46.7% | Crash rate:   54.2 | Complaint rate: 1353.5 | Most common: Invisible Hazard Zone
+    Beacon Hill                    | Invisible:  26.7% | Crash rate:   92.4 | Complaint rate: 3319.6 | Most common: Visible Danger
+    Charlestown                    | Invisible:  26.7% | Crash rate:   70.3 | Complaint rate: 2221.3 | Most common: Visible Danger
+    South End                      | Invisible:  26.7% | Crash rate:   81.2 | Complaint rate: 2493.4 | Most common: Visible Danger
+    Dorchester                     | Invisible:   6.7% | Crash rate:  199.3 | Complaint rate: 3761.7 | Most common: Visible Danger
+    Back Bay                       | Invisible:   6.7% | Crash rate:   43.8 | Complaint rate: 2630.5 | Most common: Vocal & Safe
+    Roxbury                        | Invisible:   6.7% | Crash rate:   96.2 | Complaint rate: 4746.4 | Most common: Visible Danger
+    Jamaica Plain                  | Invisible:   6.7% | Crash rate:   44.6 | Complaint rate: 1801.9 | Most common: Visible Danger
+    Roslindale                     | Invisible:   0.0% | Crash rate:   14.1 | Complaint rate: 1289.7 | Most common: Quiet & Safe
+    South Boston                   | Invisible:   0.0% | Crash rate:   28.0 | Complaint rate: 3138.9 | Most common: Vocal & Safe
+    Allston                        | Invisible:   0.0% | Crash rate:   21.8 | Complaint rate: 1600.0 | Most common: Quiet & Safe
+    Mattapan                       | Invisible:   0.0% | Crash rate:   13.5 | Complaint rate: 1233.4 | Most common: Quiet & Safe
+    Hyde Park                      | Invisible:   0.0% | Crash rate:   15.9 | Complaint rate: 1313.2 | Most common: Quiet & Safe
+    East Boston                    | Invisible:   0.0% | Crash rate:   34.4 | Complaint rate: 1736.5 | Most common: Quiet & Safe
+    Downtown/Financial District    | Invisible:   0.0% | Crash rate:  192.6 | Complaint rate: 10938.7 | Most common: Visible Danger
+    West Roxbury                   | Invisible:   0.0% | Crash rate:   19.7 | Complaint rate: 1398.9 | Most common: Quiet & Safe
+
+[STEP 8] Saving outputs...
+  [OK] Full merged data: output/neighborhood_year_merged.csv (255 rows)
+  [OK] Hazard zone classification: output/hazard_zone_classification.csv
+  [OK] Neighborhood summary: output/hazard_zone_summary.csv
